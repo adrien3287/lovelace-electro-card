@@ -6,6 +6,7 @@ import "./lovelace-electro-card-v0.0.8.js";
 const VERSION = "0.0.9";
 const Card = customElements.get("lovelace-electro-card");
 const previousRender = Card.prototype._render;
+const previousSetConfig = Card.prototype.setConfig;
 const FIELDS = {
   "grid_import_power": [
     "[data-v005=\"net-power\"]",
@@ -290,6 +291,12 @@ function renderEditorDecimals(){
 
 Card.prototype._render = function () {
   previousRender.call(this);
+  applyDecimals.call(this);
+};
+
+// Earlier layers also update some text after setConfig triggers _render.
+Card.prototype.setConfig = function (config) {
+  previousSetConfig.call(this, config);
   applyDecimals.call(this);
 };
 
