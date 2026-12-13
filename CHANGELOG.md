@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.0.9 — 2026-12-13
+
+- Added optional per-field decimal precision (0–3) in YAML and the graphical editor.
+- Preserves existing formatting unless explicitly overridden.
+- Reads raw numeric sensor states, including legacy grid voltages, MPPT fallbacks and numeric forecasts.
+- HACS entry point is now `lovelace-electro-card-v0.0.9.js`.
+
 ## v0.0.8 — 2026-09-14
 
 Responsive mobile sizing fix.

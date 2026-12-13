@@ -1,8 +1,23 @@
 # Lovelace Electro Card
 
-**Version: 0.0.8**
+**Version: 0.0.9**
 
 A compact 2D Home Assistant Lovelace card for a residential backup / solar system.
+
+## v0.0.9
+
+Optional per-sensor decimal precision (0–3 digits), configurable in YAML or in the graphical editor under **Décimales par capteur**. Unspecified fields retain their original formatting. Only numeric values displayed on the diagram are supported; underlying sensor data and nonnumeric forecast states are unchanged.
+
+```yaml
+decimals:
+  grid_frequency: 3
+  grid_voltage_l1: 1
+  battery_total_voltage: 2
+  battery_total_soc: 1
+  battery_total_current: 2
+```
+
+Keys are the existing card configuration field names, not entity IDs. The precision setting also applies to the MPPT fallback values and numeric battery forecasts. Invalid precision values are ignored.
 
 ## v0.0.8
 
@@ -95,13 +110,13 @@ In HACS:
 4. Select **Dashboard** as repository type.
 5. Install **Lovelace Electro Card**.
 
-HACS v0.0.8 entry point:
+HACS v0.0.9 entry point:
 
 ```text
-/hacsfiles/lovelace-electro-card/lovelace-electro-card-v0.0.8.js
+/hacsfiles/lovelace-electro-card/lovelace-electro-card-v0.0.9.js
 ```
 
-The v0.0.8 entry point includes the v0.0.7 visual/data layer and the responsive sizing override.
+The v0.0.9 entry point includes all v0.0.8 layers plus the optional precision override.
 
 ## Card type
 
